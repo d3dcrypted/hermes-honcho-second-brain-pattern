@@ -2,6 +2,8 @@
 
 A privacy-conscious reference architecture for connecting a markdown knowledge base inspired by the **Obsidian Second Brain** approach with conversational memory and agent workflows.
 
+This project is an independent, sanitized adaptation of ideas explored in [eugenieughelbur/obsidian-second-brain](https://github.com/eugenieughelbur/obsidian-second-brain). It is not a fork, mirror, or copy of that repository. The original project is the inspiration reference; this repository focuses specifically on the boundary between an Obsidian-style knowledge base, Hermes Agent, and Honcho memory.
+
 This repository documents a reusable pattern: structured notes remain human-readable and portable, while Hermes provides the agent runtime and Honcho provides durable, peer-aware memory. The goal is not to automate thinking away. It is to make context discoverable, reviewable, and useful at the moment it is needed.
 
 ## Why this pattern matters
@@ -55,6 +57,7 @@ The key design principle is separation of concerns:
 
 - `docs/architecture.md` — components, data flows, boundaries, and lifecycle
 - `docs/design-principles.md` — privacy, provenance, correction, and operational principles
+- `docs/inspiration.md` — inspiration reference, attribution boundary, and adaptation scope
 - `examples/` — synthetic configuration and hypothetical scenarios only
 - `scripts/validate-publication.py` — dependency-free publication hygiene checks
 - `.github/workflows/ci.yml` — documentation and hygiene checks
