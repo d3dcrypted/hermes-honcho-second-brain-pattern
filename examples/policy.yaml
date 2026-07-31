@@ -1,0 +1,23 @@
+# Synthetic example only. Replace with a reviewed policy in your own deployment.
+# No real identities, credentials, endpoints, or private content belong here.
+version: 1
+namespaces:
+  - name: public-reference
+    allow_read: true
+    allow_write: review
+    retention: long-lived
+  - name: private-notes
+    allow_read: explicit-task-only
+    allow_write: review
+    retention: operator-defined
+  - name: transient-task
+    allow_read: current-task
+    allow_write: deny
+    retention: session
+rules:
+  - deny: credentials
+  - deny: private-keys
+  - deny: raw-transcripts
+  - deny: infrastructure-identifiers
+  - require_provenance: true
+  - require_human_review_for_inference_writeback: true
