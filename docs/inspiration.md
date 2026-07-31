@@ -2,7 +2,7 @@
 
 This repository is an independent, sanitized implementation pattern inspired by:
 
-- [eugenieughelbur/obsidian-second-brain](https://github.com/eugenieughelbur/obsidian-second-brain)
+- [eugeniughelbur/obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain)
 
 The reference repository is the source of inspiration for the general idea of an Obsidian-oriented second brain and structured knowledge workflows. This repository does not copy its vault, commands, prompts, templates, personal data, implementation files, or proprietary content.
 
