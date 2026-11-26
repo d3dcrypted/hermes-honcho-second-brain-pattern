@@ -17,5 +17,7 @@ jobs:
           python-version: '3.x'
       - name: Validate publication hygiene
         run: python3 scripts/validate-publication.py
-      - name: Validate YAML example
-        run: python3 -c "import pathlib; import sys; text=pathlib.Path('examples/policy.yaml').read_text(); assert text.startswith('# Synthetic example'), 'unexpected example'; print('Example policy present.')"
+      - name: Install check dependency
+        run: pip install 'pyyaml>=6,<7'
+      - name: Validate the policy contract
+        run: python3 scripts/check_policy.py

@@ -24,6 +24,8 @@ The pattern comes from a working internal build: the agent kept relevant context
 
 This is a conceptual and implementation-oriented reference pattern. It is not a dump of a personal vault and not a turnkey production deployment. It contains no personal notes, credentials, infrastructure data, model names, private endpoints, real identifiers or copied proprietary content.
 
+It also ships no runtime: nothing here enforces a policy while an agent runs. `examples/policy.yaml` is a contract, and what is machine-checked is that the contract is complete: deny by default, every namespace stating every permission, every rule from the documented vocabulary. `scripts/check_policy.py` fails the build when one of those is dropped. A deployment that applies these rules is the deployment's code, written where the data lives.
+
 The example scenarios are hypothetical and chosen to show design properties, not to reproduce the workflow used to build or test the original system.
 
 ## Architecture
@@ -54,6 +56,7 @@ Notes are the source of truth for knowledge someone chose to write down. Hermes 
 - `docs/inspiration.md`: the inspiration reference, the attribution boundary, and what was adapted
 - `examples/`: synthetic configuration and hypothetical scenarios only
 - `scripts/validate-publication.py`: publication hygiene checks, no dependencies
+- `scripts/check_policy.py`: structural check of the policy contract, deny-by-default included (needs PyYAML)
 - `.github/workflows/ci.yml`: documentation and hygiene checks
 
 ## Getting started
@@ -66,6 +69,7 @@ Notes are the source of truth for knowledge someone chose to write down. Hermes 
 
 ```bash
 python3 scripts/validate-publication.py
+python3 scripts/check_policy.py   # needs PyYAML: pip install 'pyyaml>=6,<7'
 ```
 
 ## Scope and limitations

@@ -1,6 +1,8 @@
 # Synthetic example only. Replace with a reviewed policy in your own deployment.
 # No real identities, credentials, endpoints, or private content belong here.
 version: 1
+# A data class that is not listed is refused, never assumed harmless.
+default: deny
 namespaces:
   - name: public-reference
     allow_read: true

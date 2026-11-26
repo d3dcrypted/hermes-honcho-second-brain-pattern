@@ -17,7 +17,7 @@ A directory of markdown notes with stable conventions for titles, links, tags, a
 
 ### Context adapter
 
-A small policy boundary between notes, conversations, and services. It performs classification, filtering, normalization, provenance tagging, and retrieval shaping. It should default to deny when a data class is not explicitly allowed.
+A small policy boundary between notes, conversations, and services. It performs classification, filtering, normalization, provenance tagging, and retrieval shaping. It should default to deny when a data class is not explicitly allowed. The example contract makes that checkable rather than aspirational: `examples/policy.yaml` states `default: deny` and every permission per namespace, and `scripts/check_policy.py` fails CI when one is dropped or a value falls outside the documented vocabulary.
 
 ### Hermes layer
 
