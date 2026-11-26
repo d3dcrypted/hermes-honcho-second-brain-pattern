@@ -18,13 +18,13 @@ A second brain wired into an agent and a memory service can offer:
 - Portability through plain text and documented interfaces
 - Private data boundaries that are explicit, so experimentation is safer
 
-The pattern comes from a working internal build: the agent kept relevant context and recovered past decisions, and the notes underneath stayed inspectable. This repository generalizes that result and publishes none of the private material behind it.
+The pattern was distilled from an internal build in which the agent kept relevant context and recovered past decisions. That build was not measured: no metrics, baseline or reproducible evaluation is published here. Treat the benefits above as design goals to verify in your own deployment, not as observed results. This repository publishes none of the private material behind the build.
 
 ## What this is and what it is not
 
 This is a conceptual and implementation-oriented reference pattern. It is not a dump of a personal vault and not a turnkey production deployment. It contains no personal notes, credentials, infrastructure data, model names, private endpoints, real identifiers or copied proprietary content.
 
-It also ships no runtime: nothing here enforces a policy while an agent runs. `examples/policy.yaml` is a contract, and what is machine-checked is that the contract is complete: deny by default, every namespace stating every permission, every rule from the documented vocabulary. `scripts/check_policy.py` fails the build when one of those is dropped. A deployment that applies these rules is the deployment's code, written where the data lives.
+It also ships no runtime: nothing here enforces a policy while an agent runs, and no code implements the context adapter. The adapter is specified in `docs/architecture.md` and left for the deployment to build. The policy vocabulary is deliberately small; it names data classes and retention modes but does not define their runtime semantics (for example, what `explicit-task-only` means in code is the deployment's decision). `examples/policy.yaml` is a contract, and what is machine-checked is that the contract is complete: deny by default, every namespace stating every permission, every rule from the documented vocabulary. `scripts/check_policy.py` fails the build when one of those is dropped. A deployment that applies these rules is the deployment's code, written where the data lives.
 
 The example scenarios are hypothetical and chosen to show design properties, not to reproduce the workflow used to build or test the original system.
 
@@ -53,6 +53,7 @@ Notes are the source of truth for knowledge someone chose to write down. Hermes 
 
 - `docs/architecture.md`: components, data flows, boundaries, lifecycle
 - `docs/design-principles.md`: privacy, provenance, correction, operational rules
+- `docs/use-cases.md`: hypothetical use cases, with what is retrieved, refused and written back; none is tested
 - `docs/inspiration.md`: the inspiration reference, the attribution boundary, and what was adapted
 - `examples/`: synthetic configuration and hypothetical scenarios only
 - `scripts/validate-publication.py`: publication hygiene checks, no dependencies

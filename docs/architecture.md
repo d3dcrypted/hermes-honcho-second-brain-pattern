@@ -68,7 +68,7 @@ A retained item should be able to answer:
 
 ## 6. Expected benefits
 
-This architecture reduces context loss without making the knowledge layer opaque. In analogous engineering work, the most valuable effects were improved continuity, faster recovery of prior decisions, less repetitive prompting, and a more predictable collaboration loop. These benefits are architectural outcomes, not guarantees; quality depends on retrieval policy, data hygiene, and human review.
+The intended effects are less context loss, faster recovery of prior decisions, and less repetitive prompting, while keeping the knowledge layer inspectable. None of these has been measured for this pattern. Whether they occur depends on retrieval policy, data hygiene and human review. Measure them before relying on them: for example, time to recover a past decision with and without retrieval, and the rate of retrieved items that a reviewer marks as stale or wrong.
 
 ## 7. Failure modes
 

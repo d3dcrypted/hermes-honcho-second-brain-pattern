@@ -34,4 +34,4 @@ Log decisions about classification and retrieval without logging the sensitive p
 
 ## Hypothetical examples only
 
-The examples in this repository describe generic possibilities such as research synthesis, learning plans, creative project continuity, or product documentation. They are not records of the maintainers' activities and should not be interpreted as test evidence.
+The examples in this repository describe generic possibilities such as research synthesis, learning plans, creative project continuity, or product documentation. They are not records of the maintainers' activities and should not be interpreted as test evidence. See `docs/use-cases.md` for the scenarios and their status.
