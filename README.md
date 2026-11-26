@@ -1,30 +1,30 @@
 # Obsidian Second Brain Patterns for Hermes and Honcho
 
-A privacy-conscious reference architecture for connecting a markdown knowledge base inspired by the **Obsidian Second Brain** approach with conversational memory and agent workflows.
+A reference architecture for a markdown knowledge base in the Obsidian Second Brain style, wired to conversational memory and agent workflows, built so that privacy is a design constraint.
 
-This project is an independent, sanitized adaptation of ideas explored in [eugeniughelbur/obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain). It is not a fork, mirror, or copy of that repository. The original project is the inspiration reference; this repository focuses specifically on the boundary between an Obsidian-style knowledge base, Hermes Agent, and Honcho memory.
+This project adapts ideas explored in [eugeniughelbur/obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain) into an independent, sanitized reference. It is not a fork or a copy of that repository. That project is where the ideas come from; this one covers the boundary between an Obsidian-style knowledge base, Hermes Agent and Honcho memory.
 
-This repository documents a reusable pattern: structured notes remain human-readable and portable, while Hermes provides the agent runtime and Honcho provides durable, peer-aware memory. The goal is not to automate thinking away. It is to make context discoverable, reviewable, and useful at the moment it is needed.
+The pattern: notes stay plain markdown you can read and move anywhere, Hermes runs the agent, Honcho keeps memory across sessions. Thinking stays with the person; the pattern only makes earlier context findable and correctable when it matters.
 
 ## Why this pattern matters
 
-A well-designed second brain can turn scattered notes and conversations into a durable context layer. When paired with an agent runtime and a memory service, it can provide:
+A second brain wired into an agent and a memory service can offer:
 
-- More consistent answers across sessions
-- Less repeated context-setting
-- Better continuity for long-running work
-- Explicit separation between source notes, derived memory, and transient task state
-- Human review and correction instead of opaque personalization
+- Consistent answers across sessions
+- Less context re-stated at the start of each task
+- Continuity for work that runs over weeks
+- A clear line between source notes, derived memory, and transient task state
+- Review and correction by a person instead of opaque personalization
 - Portability through plain text and documented interfaces
-- Safer experimentation because private data boundaries are explicit
+- Private data boundaries that are explicit, so experimentation is safer
 
-In analogous engineering work, a similar architecture produced a notably better interaction loop: the agent could preserve relevant context, recover decisions, and operate with less friction while keeping the underlying knowledge inspectable. This repository generalizes that result without publishing private material, provider details, operational identifiers, or scenario-specific evidence.
+The pattern comes from a working internal build: the agent kept relevant context and recovered past decisions, and the notes underneath stayed inspectable. This repository generalizes that result and publishes none of the private material behind it.
 
-## What this is — and is not
+## What this is and what it is not
 
-This is a conceptual and implementation-oriented reference pattern, not a dump of a personal vault and not a turnkey production deployment. It deliberately contains no personal notes, credentials, infrastructure data, model names, private endpoints, real identifiers, or copied proprietary content.
+This is a conceptual and implementation-oriented reference pattern. It is not a dump of a personal vault and not a turnkey production deployment. It contains no personal notes, credentials, infrastructure data, model names, private endpoints, real identifiers or copied proprietary content.
 
-The example scenarios in this repository are intentionally hypothetical and selected to demonstrate design properties rather than reproduce any workflow used to build or test the original system.
+The example scenarios are hypothetical and chosen to show design properties, not to reproduce the workflow used to build or test the original system.
 
 ## Architecture
 
@@ -45,22 +45,16 @@ Human-readable markdown notes
              human review and correction
 ```
 
-The key design principle is separation of concerns:
-
-- **Obsidian-style notes** are the source of truth for intentionally curated knowledge.
-- **Hermes** handles interaction, tools, orchestration, and task execution.
-- **Honcho** stores and retrieves durable conversational context according to an explicit policy.
-- **The adapter** decides what may cross the boundary and how it is labeled.
-- **The human** remains able to inspect, correct, export, or delete the knowledge.
+Notes are the source of truth for knowledge someone chose to write down. Hermes handles interaction, tools, orchestration and task execution. Honcho stores and retrieves conversational context under an explicit policy. The adapter decides what may cross the boundary and how it is labelled. The person can still inspect, correct, export or delete anything the system holds.
 
 ## Repository map
 
-- `docs/architecture.md` — components, data flows, boundaries, and lifecycle
-- `docs/design-principles.md` — privacy, provenance, correction, and operational principles
-- `docs/inspiration.md` — inspiration reference, attribution boundary, and adaptation scope
-- `examples/` — synthetic configuration and hypothetical scenarios only
-- `scripts/validate-publication.py` — dependency-free publication hygiene checks
-- `.github/workflows/ci.yml` — documentation and hygiene checks
+- `docs/architecture.md`: components, data flows, boundaries, lifecycle
+- `docs/design-principles.md`: privacy, provenance, correction, operational rules
+- `docs/inspiration.md`: the inspiration reference, the attribution boundary, and what was adapted
+- `examples/`: synthetic configuration and hypothetical scenarios only
+- `scripts/validate-publication.py`: publication hygiene checks, no dependencies
+- `.github/workflows/ci.yml`: documentation and hygiene checks
 
 ## Getting started
 
@@ -76,7 +70,11 @@ python3 scripts/validate-publication.py
 
 ## Scope and limitations
 
-Memory can be wrong, incomplete, stale, or overconfident. Retrieval is not authorization. A second brain must therefore use provenance, retention, correction, and deletion controls. Sensitive data should remain local or be excluded according to the operator's policy. Production deployments also require authentication, access control, encryption, backup, monitoring, and a tested recovery process.
+Memory can be wrong, incomplete, stale or overconfident, and retrieval is not authorization. A second brain needs provenance, retention, correction and deletion controls. Sensitive data should stay local or be excluded under the operator's policy. A production deployment also needs authentication, access control, encryption, backup, monitoring and a tested recovery path.
+
+## Authorship
+
+Human thought, machine hand. The author set the direction, took the decisions and reviewed the result; an AI assistant produced the drafting, the code and the prose in this file. Mistakes are the author's.
 
 ## License
 
@@ -84,7 +82,7 @@ MIT. See `LICENSE`.
 
 ## Disclaimer
 
-This documentation describes a pattern and reports qualitative engineering benefits from an analogous internal build. It does not promise a specific outcome, accuracy level, or suitability for a particular organization.
+This documentation describes a pattern and reports qualitative results from an internal build. It does not promise a specific outcome, an accuracy level, or suitability for any organization.
 
 ## Keywords
 
